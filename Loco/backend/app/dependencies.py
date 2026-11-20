@@ -33,3 +33,37 @@ def get_current_user(
         raise credentials_exception
         
     return user
+
+def get_current_worker(
+    token: str = Depends(oauth2_scheme),
+    db: Session = Depends(get_db)
+):
+    credentials_exception = HTTPException(
+        status_code=status.HTTP_401_UNAUTHORIZED,
+        detail="Could not validate credentials",
+        headers={"WWW-Authenticate": "Bearer"},
+    )
+    try:
+        payload = jwt.decode(token, security.SECRET_KEY, algorithms=[security.ALGORITHM])
+        email: str = payload.get("sub")
+        role: str = payload.get("role")
+        if email is None or role != "provider":
+            raise credentials_exception
+    except JWTError:
+        raise credentials_exception
+
+    worker = db.query(models.Worker).filter(models.Worker.email == email).first()
+    if worker is None:
+        raise credentials_exception
+    return worker
+
+def get_current_admin(
+    current_user: models.User = Depends(get_current_user)
+):
+    # Assuming you use role="admin" in your users table
+    if current_user.role != "admin":
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Not authorized to access admin resources"
+        )
+    return current_user

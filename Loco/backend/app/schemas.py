@@ -59,3 +59,21 @@ class LoginRequest(BaseModel):
 class Token(BaseModel):
     access_token: str
     token_type: str
+
+class WorkerResponse(BaseModel):
+    wid: int
+    name: str
+    email: EmailStr
+    profession: Optional[str] = ""
+    years_of_experience: Optional[int] = 0
+    skills: Optional[str] = ""
+    city_town: Optional[str] = ""
+    organisation_individual: Optional[str] = ""
+    total_services_done: int = 0
+    total_money_gained: float = 0.0
+    verified_status: bool = False
+    contact_number: Optional[str] = ""
+    ratings: float = 0.0
+
+    class Config:
+        from_attributes = True

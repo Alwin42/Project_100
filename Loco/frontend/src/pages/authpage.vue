@@ -38,9 +38,9 @@ const handleSubmit = async () => {
       const payload = JSON.parse(atob(res.data.access_token.split('.')[1]))
       
       if (payload.role === 'provider') {
-        router.push('/dashboard')
+      router.push('/provider-dashboard')   
       } else {
-        router.push('/dashboard')
+        router.push('/home')
       }
     } else {
       await register(formData.value)
