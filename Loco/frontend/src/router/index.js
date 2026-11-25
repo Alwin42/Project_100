@@ -13,7 +13,8 @@ import AdminLogin from '../admin/admin-login.vue'
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
-    { path: '/', name: 'landing', component: HomePage },
+    { path: '/', name: 'landing', component: AuthPage },
+    { path: '/home', name: 'home', component: HomePage },
     { path: '/auth', name: 'auth', component: AuthPage },
     { path: '/admin-login', name: 'admin-login', component: AdminLogin },
     { 

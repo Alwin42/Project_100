@@ -106,7 +106,7 @@ onMounted(fetchWorker)
               <BadgeCheck v-if="worker.verified_status" class="w-7 h-7 text-highlight" />
             </div>
             <p class="text-gray-500 mt-2 text-lg">
-              {{ worker.profession || 'Service Provider' }} · {{ worker.city_town || 'Location not set' }}
+              {{ worker.city_town || 'Location not set' }}
             </p>
           </div>
           <button
@@ -123,7 +123,7 @@ onMounted(fetchWorker)
           <div class="h-28 bg-gradient-to-r from-primary to-secondary"></div>
           <div class="px-6 pb-6">
             <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between -mt-14 gap-4">
-              <div class="flex items-end gap-4">
+              <div class="flex items-end gap-4 mt-9">
                 <div class="w-24 h-24 rounded-full bg-white border-4 border-white shadow-lg flex items-center justify-center text-3xl font-bold text-primary">
                   {{ avatarInitial }}
                 </div>

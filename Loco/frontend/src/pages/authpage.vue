@@ -4,6 +4,7 @@ import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { login, register } from '../api/auth'
 import Navbar from '../components/Navbar.vue'
+import HomePage from './HomePage.vue'
 
 const router = useRouter()
 const isLogin = ref(true)
@@ -17,7 +18,7 @@ const formData = ref({
   phone: '',
   city_town: '',
   country: '',
-  role: 'user' // Default to user
+  role: 'user' 
 })
 
 const toggleMode = () => {
@@ -37,14 +38,12 @@ const handleSubmit = async () => {
       // Decode token to get role
       const payload = JSON.parse(atob(res.data.access_token.split('.')[1]))
       
-      if (payload.role === 'provider') {
-      router.push('/provider-dashboard')   
-      } else {
-        router.push('/home')
-      }
+      // FIX: Route BOTH users and providers to /home. 
+      // The HomePage.vue dispatcher will automatically show the correct view.
+      router.push('/home') 
+      
     } else {
       await register(formData.value)
-      // Switch to login mode after successful registration
       isLogin.value = true 
     }
   } catch (error) {
